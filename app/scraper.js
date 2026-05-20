@@ -221,7 +221,7 @@ function parseDetailDelayMs(env) {
   return Number.isFinite(n) && n >= 0 ? n : 400;
 }
 
-async function enrichRowsWithJobDetails(rows, env, jobExists) {
+async function enrichRowsWithJobDetails(rows, env) {
   const skip =
     env.SKIP_JOB_DETAILS === "1" || env.SKIP_JOB_DETAILS === "true";
   if (skip) {
@@ -230,11 +230,7 @@ async function enrichRowsWithJobDetails(rows, env, jobExists) {
   }
 
   const delayMs = parseDetailDelayMs(env);
-  const needDetail = rows.filter(
-    (r) =>
-      r.jobDetailPageLink &&
-      !(jobExists != null && jobExists(r.id)),
-  );
+  const needDetail = rows.filter((r) => r.jobDetailPageLink);
   console.log("");
   console.log(
     `---------- Job detail pages (${needDetail.length}/${rows.length} to fetch; others skipped or no URL) ----------`,
@@ -243,7 +239,6 @@ async function enrichRowsWithJobDetails(rows, env, jobExists) {
   for (let i = 0; i < rows.length; i += 1) {
     const row = rows[i];
     if (!row.jobDetailPageLink) continue;
-    if (jobExists != null && jobExists(row.id)) continue;
 
     const n = i + 1;
     console.log(`  Detail ${n}/${rows.length}: ${row.jobDetailPageLink}`);
@@ -298,8 +293,6 @@ export async function scrapeJobListings({
   region = "US",
   maxPages,
   delayBetweenPagesMs,
-  /** (id) => boolean — if true, skip detail fetch (indexed DB lookup, not a full-table load). */
-  jobExists,
   env = process.env,
   /** If set, keep only listings whose `datePosted` is within this many hours (rolling window). */
   postedWithinHours = null,
@@ -371,7 +364,7 @@ export async function scrapeJobListings({
 
     filterRowsByPostedWithinHours(rows, postedWithinHours);
 
-    await enrichRowsWithJobDetails(rows, env, jobExists);
+    await enrichRowsWithJobDetails(rows, env);
 
     return { jobs: rows, totalCountReported };
   } finally {
