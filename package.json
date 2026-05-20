@@ -1,0 +1,28 @@
+{
+  "name": "remoterocket-scrapper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app/app.js",
+    "start:europe": "node app/app.js --region Europe",
+    "start:latin": "node app/app.js --region la",
+    "start:canada": "node app/app.js --region Canada",
+    "scrape": "node app/app.js",
+    "export:xlsx": "node app/exportJobsXlsx.js",
+    "export:xlsx:canada": "node app/exportJobsXlsx.js --region Canada",
+    "push-bidding": "node app/pushBidding.js",
+    "push-bidding:europe": "node app/pushBidding.js --region Europe",
+    "push-bidding:latin": "node app/pushBidding.js --region la",
+    "push-bidding:canada": "node app/pushBidding.js --region Canada"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "dotenv": "^16.4.7",
+    "playwright": "^1.49.1",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,1 +1,9 @@
 node_modules/
+.env
+.pw-profile/
+jobs.sqlite
+jobs.sqlite-wal
+jobs.sqlite-shm
+data/db/*.sqlite
+data/db/*.sqlite-wal
+data/db/*.sqlite-shm
